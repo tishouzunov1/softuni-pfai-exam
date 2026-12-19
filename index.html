@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c2635" />
+    <meta name="description" content="Calculate the prospects, leads and customers needed to reach your sales goal." />
+    <title>LeadPredictor — Sales funnel calculator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23b9c3cf'/%3E%3Cpath d='M7 9h26L24 23v10l-8-4v-6z' fill='%234b5b6d'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <div class="sidebar">
+        <a class="brand" href="/" aria-label="LeadPredictor home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6h24L20 19v9l-8-4v-5L4 6Z" fill="currentColor" /></svg></span>
+          <span>Lead<span class="brand-light">Predictor</span></span>
+        </a>
+        <aside class="panel setup-panel" aria-labelledby="setup-title">
+          <h1 id="setup-title" class="sr-only" data-i18n="campaign">Your campaign</h1>
+          <form id="calculator-form" novalidate>
+            <div class="field">
+              <label for="language" data-i18n="language">Language</label>
+              <div class="select-wrap language-wrap">
+                <svg id="language-flag" class="language-flag" viewBox="0 0 20 13" aria-hidden="true"></svg>
+                <select id="language"><option value="en">English</option><option value="bg">Български</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="currency" data-i18n="currency">Currency</label>
+              <div class="select-wrap"><select id="currency" aria-describedby="currency-hint"><option value="USD">$ US Dollar</option><option value="EUR">€ Euro</option><option value="BGN">лв. Bulgarian Lev</option><option value="GBP">£ British Pound</option></select></div>
+              <span id="currency-hint" class="sr-only" data-i18n="currencyHint">Currency changes the display unit, not the exchange rate.</span>
+            </div>
+            <div class="field">
+              <label for="start-date" data-i18n="start">Campaign Start</label>
+              <input id="start-date" type="date" value="2026-05-08" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+            </div>
+            <div class="field">
+              <label for="end-date" data-i18n="end">Campaign End</label>
+              <input id="end-date" type="date" value="2026-11-04" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+              <p class="field-error" id="date-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="revenue" data-i18n="revenue">Total Revenue</label>
+              <div class="money-input"><span class="currency-symbol">$</span><input id="revenue" type="number" value="10000" min="0.01" max="1000000000000" step="0.01" inputmode="decimal" required aria-describedby="revenue-error" /></div>
+              <p class="field-error" id="revenue-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="order-value" data-i18n="order">Avg. Order Value</label>
+              <div class="money-input"><span class="currency-symbol">$</span><input id="order-value" type="number" value="1000" min="0.01" max="1000000000000" step="0.01" inputmode="decimal" required aria-describedby="order-error" /></div>
+              <p class="field-error" id="order-error" hidden></p>
+            </div>
+          </form>
+        </aside>
+      </div>
+      <div class="results-column">
+        <section class="panel forecast-panel" aria-labelledby="forecast-title">
+          <h2 id="forecast-title" class="sr-only" data-i18n="forecast">Sales forecast</h2>
+          <div id="chart" class="chart" aria-label="Cumulative monthly sales targets"></div>
+          <div class="result-cards" id="result-cards">
+            <article class="result-card prospects-card">
+              <div class="card-top"><div><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2H3Zm0 2h18v10H3z"/></svg></span><h3 data-i18n="prospects">Prospects</h3></div><span class="card-percent" id="prospects-percent">100%</span></div>
+              <div class="result-value" id="prospects-value">125</div>
+              <div class="progress-track"><span id="prospects-progress"></span></div>
+            </article>
+            <article class="result-card leads-card">
+              <div class="card-top"><div><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 20v-3a8 7 0 0 1 16 0v3a19 19 0 0 1-16 0Z"/></svg></span><h3 data-i18n="leads">Leads</h3></div><span class="card-percent" id="leads-percent">20%</span></div>
+              <div class="result-value" id="leads-value">25</div>
+              <div class="progress-track"><span id="leads-progress"></span></div>
+            </article>
+            <article class="result-card customers-card">
+              <div class="card-top"><div><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10v3h4v4c0 3-2 5-5 5l-2 2v3h4v3H6v-3h4v-3l-2-2c-3 0-5-2-5-5V5h4V2Zm0 5H5v2c0 1.5 1 2.5 2.5 3L7 7Zm10 0-.5 5C18 11.5 19 10.5 19 9V7h-2Z"/></svg></span><h3 data-i18n="customers">Customers</h3></div><span class="card-percent" id="customers-percent">8%</span></div>
+              <div class="result-value" id="customers-value">10</div>
+              <div class="progress-track"><span id="customers-progress"></span></div>
+            </article>
+          </div>
+        </section>
+        <section class="panel rates-panel" aria-labelledby="rates-title">
+          <h2 id="rates-title" class="sr-only" data-i18n="ratesTitle">Response rates</h2>
+          <div class="rate-control">
+            <label for="lead-rate" data-i18n="leadRate">Lead Response Rate</label>
+            <input id="lead-rate" type="range" min="1" max="100" step="1" value="40" aria-describedby="lead-rate-hint" />
+            <output for="lead-rate" id="lead-rate-output">40.00%</output>
+            <span id="lead-rate-hint" class="sr-only" data-i18n="leadRateHint">Leads that become customers</span>
+          </div>
+          <div class="rate-control">
+            <label for="prospect-rate" data-i18n="prospectRate">Prospect Response Rate</label>
+            <input id="prospect-rate" type="range" min="1" max="100" step="1" value="20" aria-describedby="prospect-rate-hint" />
+            <output for="prospect-rate" id="prospect-rate-output">20.00%</output>
+            <span id="prospect-rate-hint" class="sr-only" data-i18n="prospectRateHint">Prospects that become leads</span>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+    <div class="sr-only" id="live-results" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript><p>Please enable JavaScript to use the sales funnel calculator.</p></noscript>
+  </body>
+</html>
