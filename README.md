@@ -34,7 +34,9 @@ Currency selection changes the monetary unit and formatting; it does not fetch e
 
 Choose **English**, **Български**, or **Español** in the language selector. The entire interface, result cards, validation messages, chart axes, tooltips, page title, and accessibility text update immediately. Switching language preserves campaign inputs, currency, and calculated targets.
 
-English uses `en-US`, Bulgarian uses `bg-BG`, and Spanish uses `es-ES`. Spanish formats include `25.000` people, `40,00 %` response rates, and tooltip dates such as `8 may 2026`. Chart abbreviations and currency symbols use the same selected locale. Native date/number input widgets remain browser-controlled; their presentation can depend on browser and operating-system settings.
+English uses `en-US`, Bulgarian uses `bg-BG`, and Spanish uses `es-ES`. Spanish formats include `25.000` people, `40,00 %` response rates, and tooltip dates such as `8 may 2026`. Chart abbreviations and currency symbols use the same selected locale.
+
+Campaign fields display `DD-MMM-YYYY`: `08-May-2026` / `04-Nov-2026` in English, `08-май-2026` / `04-ное-2026` in Bulgarian, and `08-may-2026` / `04-nov-2026` in Spanish. A decorative formatted layer covers the original native date input, which retains its ISO value, label, validation constraints, and keyboard focus. Clicking the field or pressing Enter, Space, or Alt+Down requests the native calendar. Typing or using arrow keys reveals the native segmented editor; leaving the field restores the formatted display. Browsers without `showPicker()` fall back to that native editor. Calendar popups and the active native editor use browser/operating-system formatting. Without JavaScript, the original date input remains visible.
 
 ## Calculation rules
 
@@ -59,16 +61,19 @@ src/i18n.js                English, Bulgarian and Spanish copy; locale formatter
 server.mjs                 Dependency-free local static server
 tests/calculator.test.mjs  Calculation and date regression tests
 tests/i18n.test.mjs        Language coverage and locale-formatting regression tests
+tests/date-format.test.mjs Campaign date display and time-zone regression tests
 ```
 
 ## Verification
 
-All **18 automated tests** pass. The original 11 calculation tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. Seven localization tests cover the Spanish selector option, complete translation keys, numbers/percentages/chart abbreviations, tooltip dates, currencies, every validation reason, and preserved English/Bulgarian formatting and calculation results. `npm run check` verifies JavaScript syntax.
+All **25 automated tests** pass. The original 11 calculation tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. Seven localization tests cover the Spanish selector option, complete translation keys, numbers/percentages/chart abbreviations, tooltip dates, currencies, every validation reason, and preserved English/Bulgarian formatting and calculation results. Seven campaign-format tests cover the reference dates, localized months, day padding, invalid/partial dates, leap days, boundary years, and time-zone independence. `npm run check` verifies JavaScript syntax.
 
 Browser checks covered live inputs, both sliders, currency and language changes, zero-value validation, reversed dates, same-day and 24-month campaigns, and chart tooltips. The dashboard retains the reference arrangement and blue-gray styling, without promotional content or a reset button.
 
 The compact layout is centered within a **1440px maximum width**. Sidebar fields use a fixed **28px gap** on desktop instead of spreading to fill the screen. The forecast panel grows only from **430px to 500px** high, keeping result cards around 120–140px high and preventing oversized chart bars. Mobile keeps the form above the forecast, with cards vertically beside the chart and sliders below it. Validation messages expand their fields naturally.
 
-Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080** with no horizontal overflow or overlapping card content. Additional mobile checks covered Bulgarian text, large totals, and validation messages. Spanish was also checked at desktop and mobile sizes, including live language switching, existing validation messages, tooltip dates, number formatting, and currency selection. All 18 tests and JavaScript syntax checks pass; no browser console errors or warnings were observed. Calculation logic and visual styling are unchanged by the Spanish addition.
+Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080** with no horizontal overflow or overlapping card content. Additional mobile checks covered Bulgarian text, large totals, and validation messages. Spanish was also checked at desktop and mobile sizes, including live language switching, existing validation messages, tooltip dates, number formatting, and currency selection. All 25 tests and JavaScript syntax checks pass; no browser console errors or warnings were observed. Calculation logic and visual styling are unchanged by the Spanish addition.
+
+Campaign date display was rechecked at **1234 × 758** and **390 × 844**, including all three languages, ISO value preservation, native keyboard editing, focus/blur behavior, and empty/reversed-date validation. The embedded browser did not expose the native calendar popup for visual inspection; calendar invocation retains the browser's native `showPicker()` API and picker control.
 
 Desktop screenshot: [1920px preview](screenshots/dashboard-1920.jpg).

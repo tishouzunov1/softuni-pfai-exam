@@ -34,11 +34,17 @@
             </div>
             <div class="field">
               <label for="start-date" data-i18n="start">Campaign Start</label>
-              <input id="start-date" type="date" value="2026-05-08" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+              <div class="date-control">
+                <input id="start-date" type="date" value="2026-05-08" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+                <span class="date-display" aria-hidden="true"><span id="start-date-display"></span><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg></span>
+              </div>
             </div>
             <div class="field">
               <label for="end-date" data-i18n="end">Campaign End</label>
-              <input id="end-date" type="date" value="2026-11-04" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+              <div class="date-control">
+                <input id="end-date" type="date" value="2026-11-04" min="2000-01-01" max="2100-12-31" required aria-describedby="date-error" />
+                <span class="date-display" aria-hidden="true"><span id="end-date-display"></span><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg></span>
+              </div>
               <p class="field-error" id="date-error" hidden></p>
             </div>
             <div class="field">

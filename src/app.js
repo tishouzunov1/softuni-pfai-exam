@@ -51,6 +51,11 @@ function renderErrors(errors) {
 
 function update() {
   const state = readState();
+  for (const input of [fields.start, fields.end]) {
+    const formatted = formatters.campaignDate(input.value);
+    $(`${input.id}-display`).textContent = formatted || '—';
+    input.title = formatted;
+  }
   result = calculateFunnel(state);
   hideTooltip();
   for (const [key, id] of [['leadRate', 'lead-rate'], ['prospectRate', 'prospect-rate']]) {
@@ -124,6 +129,32 @@ function showTooltip(row, event) {
 }
 
 Object.values(fields).forEach(element => element.addEventListener('input', update));
+// The actual date inputs remain focusable and keep their native ISO values.
+// Pointer/Enter/Space opens the calendar; typing reveals the native segmented
+// editor so keyboard users can see and edit incomplete dates without parsing text.
+for (const input of [fields.start, fields.end]) {
+  const control = input.closest('.date-control');
+  control.classList.add('is-enhanced');
+  const openCalendar = () => {
+    if (typeof input.showPicker === 'function') {
+      try { input.showPicker(); return; } catch { /* Fall back to the native editor. */ }
+    }
+    control.classList.add('is-editing');
+  };
+  input.addEventListener('click', () => {
+    if (!control.classList.contains('is-editing')) openCalendar();
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ' || (event.altKey && event.key === 'ArrowDown')) {
+      event.preventDefault();
+      openCalendar();
+    } else if (/^[0-9]$/.test(event.key) || ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Backspace', 'Delete'].includes(event.key)) {
+      control.classList.add('is-editing');
+    }
+  });
+  input.addEventListener('blur', () => control.classList.remove('is-editing'));
+  input.addEventListener('change', update);
+}
 $('calculator-form').addEventListener('submit', event => event.preventDefault());
 $('language').addEventListener('change', event => { language = event.target.value; localize(); update(); });
 $('currency').addEventListener('change', event => { currency = event.target.value; localize(); update(); });
