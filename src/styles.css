@@ -45,6 +45,33 @@ a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid 
 .field-error { margin: 5px 0 0; color: #ffc0b7; font-size: 11px; line-height: 1.35; }
 .field input[aria-invalid=true] { border-color: #dc948c; }
 
+/* Format the resting value ourselves; retain the native control for all editing. */
+.date-control { position: relative; min-width: 0; border-radius: 8px; }
+.date-control input { display: block; }
+.date-display { display: none; }
+.date-control.is-enhanced:not(.is-editing) input { opacity: 0; cursor: pointer; }
+.date-control.is-enhanced:not(.is-editing) .date-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 13px;
+  border: 1px solid #495465;
+  border-radius: inherit;
+  background: #ffffff0b;
+  color: #f0f1f3;
+  font-size: 14px;
+  pointer-events: none;
+}
+.date-display > span { min-width: 0; white-space: nowrap; }
+.date-display svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.date-control:hover .date-display { border-color: #788597; }
+.date-control:focus-within { outline: 2px solid #d5deed; outline-offset: 3px; }
+.date-control input:focus-visible { outline: none; }
+.date-control input[aria-invalid=true] + .date-display { border-color: #dc948c; }
+
 .results-column { display: grid; grid-template-rows: clamp(430px, 37.76vw, 500px) auto; gap: 24px; min-width: 0; }
 .forecast-panel { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: stretch; gap: 26px; padding: 24px; min-height: 0; }
 .chart { min-width: 0; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #586576 transparent; }
@@ -125,6 +152,7 @@ html[lang=bg] .card-top h3 { font-size: 16px; line-height: 20px; }
   .field { display: grid; grid-template-rows: 1fr auto; align-content: start; }
   .field label { font-size: 12px; }
   .field input, .field select { font-size: 13px; }
+  .date-control.is-enhanced:not(.is-editing) .date-display { font-size: 13px; padding: 0 8px; }
   .results-column { grid-template-rows: 430px auto; gap: 18px; }
   .forecast-panel { grid-template-columns: minmax(0, 1fr) 155px; padding: 18px 12px; gap: 12px; }
   .result-cards { gap: 12px; }

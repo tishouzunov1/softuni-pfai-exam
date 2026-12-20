@@ -1,3 +1,5 @@
+import { parseDate } from './calculator.js';
+
 export const messages = {
   "en": {
     "pageTitle": "Sales funnel calculator",
@@ -117,6 +119,21 @@ export const messages = {
 
 export const locales = Object.freeze({ en: 'en-US', bg: 'bg-BG', es: 'es-ES' });
 
+// Intl's Bulgarian "short" month is numeric, so use textual abbreviations here.
+const bulgarianMonths = ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
+
+export function formatCampaignDate(isoDate, language = 'en') {
+  if (typeof isoDate !== 'string') return '';
+  const parsed = parseDate(isoDate);
+  if (!parsed) return '';
+  const month = language === 'bg'
+    ? bulgarianMonths[parsed.getUTCMonth()]
+    : new Intl.DateTimeFormat(locales[language] ?? locales.en, {
+      month: 'short', timeZone: 'UTC'
+    }).format(parsed);
+  return `${isoDate.slice(8, 10)}-${month}-${isoDate.slice(0, 4)}`;
+}
+
 // Shared by the UI and localization tests. Formatting never changes input values.
 export function createFormatters(language) {
   const locale = locales[language] ?? locales.en;
@@ -125,6 +142,7 @@ export function createFormatters(language) {
   const rate = new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
   return {
+    campaignDate: value => formatCampaignDate(value, language),
     number: value => integer.format(value),
     percent: value => percentage.format(value),
     rate: value => rate.format(value),
