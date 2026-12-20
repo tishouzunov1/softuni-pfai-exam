@@ -34,7 +34,6 @@ export const messages = {
     "currencies": {
       "USD": "$ US Dollar",
       "EUR": "€ Euro",
-      "BGN": "лв. Bulgarian Lev",
       "GBP": "£ British Pound"
     },
     "monthsAxis": "Months"
@@ -72,7 +71,6 @@ export const messages = {
     "currencies": {
       "USD": "$ Щатски долар",
       "EUR": "€ Евро",
-      "BGN": "лв. Български лев",
       "GBP": "£ Британска лира"
     },
     "monthsAxis": "Месеци"
@@ -110,7 +108,6 @@ export const messages = {
     "currencies": {
       "USD": "$ Dólar estadounidense",
       "EUR": "€ Euro",
-      "BGN": "лв. Lev búlgaro",
       "GBP": "£ Libra esterlina"
     },
     "monthsAxis": "Meses"
