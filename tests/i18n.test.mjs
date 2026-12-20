@@ -51,11 +51,23 @@ test('Spanish tooltip dates use Spanish month names and stable UTC dates', () =>
   assert.equal(format.date(new Date('2026-05-08T00:00:00Z'), { year: 'numeric' }), '8 may 2026');
 });
 
-test('Spanish currency symbols reflect the selected currency without conversion', () => {
+test('only USD, EUR and GBP are selectable and translated in every language', async () => {
+  const supported = ['USD', 'EUR', 'GBP'];
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const selector = html.match(/<select id="currency"[^>]*>([\s\S]*?)<\/select>/)[1];
+  const options = [...selector.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)]
+    .map(([, value, label]) => [value, label]);
+  assert.deepEqual(options.map(([value]) => value), supported);
+  assert.deepEqual(options.map(([, label]) => label), supported.map(code => messages.en.currencies[code]));
+  for (const language of Object.keys(locales)) {
+    assert.deepEqual(Object.keys(messages[language].currencies), supported, language);
+    const localized = createFormatters(language);
+    for (const code of supported) assert.ok(localized.currencySymbol(code), `${language}.${code}`);
+    assert.equal(localized.currencySymbol('EUR'), '€', language);
+  }
   const format = createFormatters('es');
   assert.equal(format.currencySymbol('EUR'), '€');
   assert.equal(format.currencySymbol('USD'), 'US$');
-  assert.equal(format.currencySymbol('BGN'), 'BGN');
   assert.equal(format.currencySymbol('GBP'), 'GBP');
 });
 

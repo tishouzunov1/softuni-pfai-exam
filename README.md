@@ -22,13 +22,13 @@ npm run check
 - Live revenue and average-order inputs, with validation and clear error states.
 - Lead and prospect response sliders from 1% to 100%, including keyboard controls.
 - Prospects, leads, and customer cards with proportions relative to total prospects.
-- English, Bulgarian, and Spanish (Español) interfaces; localized USD, EUR, BGN, and GBP formatting.
+- English, Bulgarian, and Spanish (Español) interfaces; localized USD, EUR, and GBP formatting.
 - Start/end date pickers and cumulative monthly targets, including partial months.
 - Responsive SVG chart with pointer, touch, and keyboard-accessible monthly details.
 - Responsive desktop, tablet, and phone layouts, visible focus states, reduced-motion support, and a screen-reader results announcement.
 - Compact blue-gray dashboard matching the supplied reference: six sidebar fields, horizontal chart, three vertically stacked gray result cards, and two vertically stacked response sliders.
 
-Currency selection changes the monetary unit and formatting; it does not fetch exchange rates or convert the entered amounts. Data remains in the browser and resets on page reload.
+Supported currencies are US Dollar (USD), Euro (EUR), and British Pound (GBP) in all three languages. Currency selection changes the monetary unit and formatting; it does not fetch exchange rates or convert the entered amounts. Data remains in the browser and resets on page reload.
 
 ## Languages
 
