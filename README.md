@@ -58,4 +58,10 @@ tests/calculator.test.mjs  Calculation and date regression tests
 
 The 11 automated tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. `npm run check` verifies JavaScript syntax.
 
-Browser checks covered live inputs, both sliders, currency and language changes, zero-value validation, reversed dates, same-day and 24-month campaigns, and chart tooltips. The redesigned dashboard was visually compared with the reference at **1234 × 758**: sidebar (295 × 622), forecast panel (885 × 466), cards (270 × 128), and slider panel (885 × 222) match the reference positions and fit without page scrolling. Responsive behavior was also checked at 320, 375, and 768 pixels. The reset button and promotional content were removed as requested; calculation rules remain unchanged.
+Browser checks covered live inputs, both sliders, currency and language changes, zero-value validation, reversed dates, same-day and 24-month campaigns, and chart tooltips. The dashboard retains the reference arrangement and blue-gray styling, without promotional content or a reset button.
+
+The compact layout is centered within a **1440px maximum width**. Sidebar fields use a fixed **28px gap** on desktop instead of spreading to fill the screen. The forecast panel grows only from **430px to 500px** high, keeping result cards around 120–140px high and preventing oversized chart bars. Mobile keeps the form above the forecast, with cards vertically beside the chart and sliders below it. Validation messages expand their fields naturally.
+
+Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080** with no horizontal overflow or overlapping card content. Additional mobile checks covered Bulgarian text, large totals, and validation messages. All 11 existing tests and JavaScript syntax checks pass; no browser console errors or warnings were observed. Calculation logic is unchanged.
+
+Desktop screenshot: [1920px preview](screenshots/dashboard-1920.jpg).
