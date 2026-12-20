@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A responsive, bilingual sales funnel planning calculator.",
+  "description": "A responsive, multilingual sales funnel planning calculator.",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",

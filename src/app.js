@@ -1,19 +1,19 @@
 import { calculateFunnel } from './calculator.js';
-import { messages } from './i18n.js';
+import { messages, createFormatters } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const fields = { revenue: $('revenue'), orderValue: $('order-value'), start: $('start-date'), end: $('end-date'), leadRate: $('lead-rate'), prospectRate: $('prospect-rate') };
 const series = ['prospects', 'leads', 'customers'];
 const colors = { prospects: '#646e7d', leads: '#818b9b', customers: '#b5bdcb' };
 let language = 'en';
+let formatters = createFormatters(language);
 let currency = 'USD';
 let result;
 let announceTimer;
 const t = key => messages[language][key];
-const locale = () => language === 'bg' ? 'bg-BG' : 'en-US';
-const number = value => new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(value);
-const percent = value => new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 2 }).format(value);
-const date = (value, options = {}) => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', timeZone: 'UTC', ...options }).format(value);
+const number = value => formatters.number(value);
+const percent = value => formatters.percent(value);
+const date = (value, options = {}) => formatters.date(value, options);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 function readState() {
@@ -21,18 +21,22 @@ function readState() {
 }
 
 function localize() {
+  formatters = createFormatters(language);
   document.documentElement.lang = language;
-  document.title = `LeadPredictor — ${language === 'bg' ? 'Калкулатор за продажби' : 'Sales funnel calculator'}`;
+  document.title = `LeadPredictor — ${t('pageTitle')}`;
+  document.querySelector('.brand').setAttribute('aria-label', t('homeLabel'));
   document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
   for (const option of $('currency').options) option.textContent = t('currencies')[option.value];
-  const symbol = new Intl.NumberFormat(locale(), { style: 'currency', currency }).formatToParts(0).find(part => part.type === 'currency').value;
+  const symbol = formatters.currencySymbol(currency);
   document.querySelectorAll('.currency-symbol').forEach(element => {
     element.textContent = symbol;
     element.classList.toggle('wide-symbol', symbol.length > 1);
   });
   $('language-flag').innerHTML = language === 'bg'
     ? '<path fill="#fff" d="M0 0h20v13H0z"/><path fill="#669981" d="M0 4h20v5H0z"/><path fill="#bd6b72" d="M0 9h20v4H0z"/>'
-    : '<path fill="#fff" d="M0 0h20v13H0z"/><path stroke="#c96d80" d="M0 .5h20M0 2.5h20M0 4.5h20M0 6.5h20M0 8.5h20M0 10.5h20M0 12.5h20"/><path fill="#536985" d="M0 0h9v7H0z"/><path stroke="#fff" stroke-dasharray="1 1" d="M1 1.5h7M1 3.5h7M1 5.5h7"/>';
+    : language === 'es'
+      ? '<path fill="#aa5260" d="M0 0h20v13H0z"/><path fill="#e6c46c" d="M0 3h20v7H0z"/>'
+      : '<path fill="#fff" d="M0 0h20v13H0z"/><path stroke="#c96d80" d="M0 .5h20M0 2.5h20M0 4.5h20M0 6.5h20M0 8.5h20M0 10.5h20M0 12.5h20"/><path fill="#536985" d="M0 0h9v7H0z"/><path stroke="#fff" stroke-dasharray="1 1" d="M1 1.5h7M1 3.5h7M1 5.5h7"/>';
   $('chart').setAttribute('aria-label', t('chartLabel'));
 }
 
@@ -50,9 +54,7 @@ function update() {
   result = calculateFunnel(state);
   hideTooltip();
   for (const [key, id] of [['leadRate', 'lead-rate'], ['prospectRate', 'prospect-rate']]) {
-    $(`${id}-output`).textContent = new Intl.NumberFormat(locale(), {
-      style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
-    }).format(state[key] / 100);
+    $(`${id}-output`).textContent = formatters.rate(state[key] / 100);
     fields[key].style.setProperty('--fill', `${(state[key] - 1) / 99 * 100}%`);
     fields[key].setAttribute('aria-valuetext', percent(state[key] / 100));
   }
@@ -89,7 +91,7 @@ function renderChart() {
   const step = Math.max(1, Math.round(rawStep / magnitude) * magnitude);
   const ticks = Array.from({ length: Math.floor(result.prospects / step) + 1 }, (_, index) => index * step);
   const axisMaximum = result.prospects;
-  const shortNumber = value => new Intl.NumberFormat(locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+  const shortNumber = value => formatters.compact(value);
   const grid = ticks.map(tick => {
     const x = left + tick / axisMaximum * plotWidth;
     const label = `${shortNumber(tick)}${width >= 400 ? ` ${t('people')}` : ''}`;
