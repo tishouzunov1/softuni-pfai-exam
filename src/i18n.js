@@ -1,5 +1,7 @@
 export const messages = {
   "en": {
+    "pageTitle": "Sales funnel calculator",
+    "homeLabel": "LeadPredictor home",
     "campaign": "Your campaign",
     "language": "Language",
     "currency": "Currency",
@@ -36,6 +38,8 @@ export const messages = {
     "monthsAxis": "Months"
   },
   "bg": {
+    "pageTitle": "Калкулатор за продажби",
+    "homeLabel": "Начална страница на LeadPredictor",
     "campaign": "Вашата кампания",
     "language": "Език",
     "currency": "Валута",
@@ -70,5 +74,65 @@ export const messages = {
       "GBP": "£ Британска лира"
     },
     "monthsAxis": "Месеци"
+  },
+  "es": {
+    "pageTitle": "Calculadora del embudo de ventas",
+    "homeLabel": "Inicio de LeadPredictor",
+    "campaign": "Tu campaña",
+    "language": "Idioma",
+    "currency": "Moneda",
+    "start": "Inicio de campaña",
+    "end": "Fin de campaña",
+    "revenue": "Ingresos totales",
+    "order": "Valor medio del pedido",
+    "currencyHint": "La moneda cambia la unidad mostrada, sin convertir los importes.",
+    "forecast": "Previsión de ventas",
+    "prospects": "Contactos",
+    "leads": "Interesados",
+    "customers": "Clientes",
+    "ratesTitle": "Tasas de respuesta",
+    "leadRate": "Respuesta de interesados",
+    "leadRateHint": "Interesados que se convierten en clientes",
+    "prospectRate": "Respuesta de contactos",
+    "prospectRateHint": "Contactos que muestran interés",
+    "moneyError": "Introduce un importe entre 0,01 y 1.000.000.000.000.",
+    "dateError": "Introduce fechas válidas entre los años 2000 y 2100.",
+    "dateOrderError": "La fecha de fin debe ser igual o posterior a la de inicio.",
+    "dateLengthError": "La campaña no debe superar los 24 meses.",
+    "rateError": "Elige una tasa de respuesta entre el 1 % y el 100 %.",
+    "sizeError": "El plan supera el número de personas admitido. Reduce los ingresos previstos o aumenta el valor medio del pedido.",
+    "invalid": "Corrige los campos resaltados para ver la previsión.",
+    "people": "personas",
+    "month": "Mes",
+    "chartLabel": "Objetivos de ventas mensuales acumulados. Selecciona un mes para consultar sus totales.",
+    "currencies": {
+      "USD": "$ Dólar estadounidense",
+      "EUR": "€ Euro",
+      "BGN": "лв. Lev búlgaro",
+      "GBP": "£ Libra esterlina"
+    },
+    "monthsAxis": "Meses"
   }
 };
+
+export const locales = Object.freeze({ en: 'en-US', bg: 'bg-BG', es: 'es-ES' });
+
+// Shared by the UI and localization tests. Formatting never changes input values.
+export function createFormatters(language) {
+  const locale = locales[language] ?? locales.en;
+  const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const percentage = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 });
+  const rate = new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
+  return {
+    number: value => integer.format(value),
+    percent: value => percentage.format(value),
+    rate: value => rate.format(value),
+    compact: value => compact.format(value),
+    date: (value, options = {}) => new Intl.DateTimeFormat(locale, {
+      day: 'numeric', month: 'short', timeZone: 'UTC', ...options
+    }).format(value),
+    currencySymbol: currency => new Intl.NumberFormat(locale, { style: 'currency', currency })
+      .formatToParts(0).find(part => part.type === 'currency').value
+  };
+}

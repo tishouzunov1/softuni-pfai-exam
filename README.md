@@ -22,13 +22,19 @@ npm run check
 - Live revenue and average-order inputs, with validation and clear error states.
 - Lead and prospect response sliders from 1% to 100%, including keyboard controls.
 - Prospects, leads, and customer cards with proportions relative to total prospects.
-- English and Bulgarian interfaces; localized USD, EUR, BGN, and GBP formatting.
+- English, Bulgarian, and Spanish (Español) interfaces; localized USD, EUR, BGN, and GBP formatting.
 - Start/end date pickers and cumulative monthly targets, including partial months.
 - Responsive SVG chart with pointer, touch, and keyboard-accessible monthly details.
 - Responsive desktop, tablet, and phone layouts, visible focus states, reduced-motion support, and a screen-reader results announcement.
 - Compact blue-gray dashboard matching the supplied reference: six sidebar fields, horizontal chart, three vertically stacked gray result cards, and two vertically stacked response sliders.
 
 Currency selection changes the monetary unit and formatting; it does not fetch exchange rates or convert the entered amounts. Data remains in the browser and resets on page reload.
+
+## Languages
+
+Choose **English**, **Български**, or **Español** in the language selector. The entire interface, result cards, validation messages, chart axes, tooltips, page title, and accessibility text update immediately. Switching language preserves campaign inputs, currency, and calculated targets.
+
+English uses `en-US`, Bulgarian uses `bg-BG`, and Spanish uses `es-ES`. Spanish formats include `25.000` people, `40,00 %` response rates, and tooltip dates such as `8 may 2026`. Chart abbreviations and currency symbols use the same selected locale. Native date/number input widgets remain browser-controlled; their presentation can depend on browser and operating-system settings.
 
 ## Calculation rules
 
@@ -49,19 +55,20 @@ index.html                 Semantic page and form structure
 src/styles.css             Theme, components, responsive layouts
 src/app.js                 UI events, chart rendering, formatting
 src/calculator.js          Pure calculations, dates, validation, axis scale
-src/i18n.js                English and Bulgarian copy
+src/i18n.js                English, Bulgarian and Spanish copy; locale formatters
 server.mjs                 Dependency-free local static server
 tests/calculator.test.mjs  Calculation and date regression tests
+tests/i18n.test.mjs        Language coverage and locale-formatting regression tests
 ```
 
 ## Verification
 
-The 11 automated tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. `npm run check` verifies JavaScript syntax.
+All **18 automated tests** pass. The original 11 calculation tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. Seven localization tests cover the Spanish selector option, complete translation keys, numbers/percentages/chart abbreviations, tooltip dates, currencies, every validation reason, and preserved English/Bulgarian formatting and calculation results. `npm run check` verifies JavaScript syntax.
 
 Browser checks covered live inputs, both sliders, currency and language changes, zero-value validation, reversed dates, same-day and 24-month campaigns, and chart tooltips. The dashboard retains the reference arrangement and blue-gray styling, without promotional content or a reset button.
 
 The compact layout is centered within a **1440px maximum width**. Sidebar fields use a fixed **28px gap** on desktop instead of spreading to fill the screen. The forecast panel grows only from **430px to 500px** high, keeping result cards around 120–140px high and preventing oversized chart bars. Mobile keeps the form above the forecast, with cards vertically beside the chart and sliders below it. Validation messages expand their fields naturally.
 
-Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080** with no horizontal overflow or overlapping card content. Additional mobile checks covered Bulgarian text, large totals, and validation messages. All 11 existing tests and JavaScript syntax checks pass; no browser console errors or warnings were observed. Calculation logic is unchanged.
+Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080** with no horizontal overflow or overlapping card content. Additional mobile checks covered Bulgarian text, large totals, and validation messages. Spanish was also checked at desktop and mobile sizes, including live language switching, existing validation messages, tooltip dates, number formatting, and currency selection. All 18 tests and JavaScript syntax checks pass; no browser console errors or warnings were observed. Calculation logic and visual styling are unchanged by the Spanish addition.
 
 Desktop screenshot: [1920px preview](screenshots/dashboard-1920.jpg).
