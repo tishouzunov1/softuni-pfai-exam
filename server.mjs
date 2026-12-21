@@ -11,7 +11,7 @@ const server = http.createServer(async (req, res) => {
     // Serve only the application's public entry point and source assets.
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); res.end(); return; }
     const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
-    if (relative !== 'index.html' && !/^src\/[a-zA-Z0-9_-]+\.(js|css)$/.test(relative)) { res.writeHead(404); res.end('Not found'); return; }
+    if (relative !== 'index.html' && !/^src\/[a-zA-Z0-9_-]+\.(js|css)$/.test(relative) && !/^src\/flags\/(en|bg|es)\.svg$/.test(relative)) { res.writeHead(404); res.end('Not found'); return; }
     const data = await readFile(path.join(root, relative));
     res.writeHead(200, { 'Content-Type': types[path.extname(relative)], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : data);

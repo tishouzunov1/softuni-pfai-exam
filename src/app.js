@@ -1,5 +1,6 @@
 import { calculateFunnel } from './calculator.js';
 import { messages, createFormatters } from './i18n.js';
+import { createLanguagePicker } from './language-picker.js';
 
 const $ = id => document.getElementById(id);
 const fields = { revenue: $('revenue'), orderValue: $('order-value'), start: $('start-date'), end: $('end-date'), leadRate: $('lead-rate'), prospectRate: $('prospect-rate') };
@@ -32,11 +33,6 @@ function localize() {
     element.textContent = symbol;
     element.classList.toggle('wide-symbol', symbol.length > 1);
   });
-  $('language-flag').innerHTML = language === 'bg'
-    ? '<path fill="#fff" d="M0 0h20v13H0z"/><path fill="#669981" d="M0 4h20v5H0z"/><path fill="#bd6b72" d="M0 9h20v4H0z"/>'
-    : language === 'es'
-      ? '<path fill="#aa5260" d="M0 0h20v13H0z"/><path fill="#e6c46c" d="M0 3h20v7H0z"/>'
-      : '<path fill="#fff" d="M0 0h20v13H0z"/><path stroke="#c96d80" d="M0 .5h20M0 2.5h20M0 4.5h20M0 6.5h20M0 8.5h20M0 10.5h20M0 12.5h20"/><path fill="#536985" d="M0 0h9v7H0z"/><path stroke="#fff" stroke-dasharray="1 1" d="M1 1.5h7M1 3.5h7M1 5.5h7"/>';
   $('chart').setAttribute('aria-label', t('chartLabel'));
 }
 
@@ -157,6 +153,7 @@ for (const input of [fields.start, fields.end]) {
 }
 $('calculator-form').addEventListener('submit', event => event.preventDefault());
 $('language').addEventListener('change', event => { language = event.target.value; localize(); update(); });
+createLanguagePicker($('language'));
 $('currency').addEventListener('change', event => { currency = event.target.value; localize(); update(); });
 $('chart').addEventListener('pointermove', event => { const row = event.target.closest('.chart-row'); if (row) showTooltip(row, event); else hideTooltip(); });
 $('chart').addEventListener('pointerleave', hideTooltip);
