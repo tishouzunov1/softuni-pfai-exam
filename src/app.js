@@ -31,7 +31,6 @@ function localize() {
   const symbol = formatters.currencySymbol(currency);
   document.querySelectorAll('.currency-symbol').forEach(element => {
     element.textContent = symbol;
-    element.classList.toggle('wide-symbol', symbol.length > 1);
   });
   $('chart').setAttribute('aria-label', t('chartLabel'));
 }
@@ -120,8 +119,9 @@ function showTooltip(row, event) {
   const rect = row.getBoundingClientRect();
   const x = event?.clientX ?? rect.left + rect.width / 2;
   const y = event?.clientY ?? rect.top + rect.height / 2;
-  tooltip.style.left = `${Math.max(8, Math.min(x + 16, window.innerWidth - tooltip.offsetWidth - 8))}px`;
-  tooltip.style.top = `${Math.max(8, Math.min(y + 16, window.innerHeight - tooltip.offsetHeight - 8))}px`;
+  const zoom = Number(getComputedStyle(tooltip).zoom) || 1;
+  tooltip.style.left = `${Math.max(8, Math.min(x + 16 * zoom, window.innerWidth - tooltip.offsetWidth * zoom - 8)) / zoom}px`;
+  tooltip.style.top = `${Math.max(8, Math.min(y + 16 * zoom, window.innerHeight - tooltip.offsetHeight * zoom - 8)) / zoom}px`;
 }
 
 Object.values(fields).forEach(element => element.addEventListener('input', update));
@@ -163,6 +163,14 @@ $('chart').addEventListener('click', event => { const row = event.target.closest
 document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
 document.addEventListener('pointerdown', event => { if (!event.target.closest('.chart-row')) hideTooltip(); });
 window.addEventListener('scroll', hideTooltip, true);
+function fitDashboard() {
+  // Fit the complete reference canvas; never distribute extra room among fields.
+  const scale = Math.max(1, Math.min(document.documentElement.clientWidth / 1234, window.innerHeight / 758));
+  document.documentElement.style.setProperty('--dashboard-scale', String(scale));
+  hideTooltip();
+}
+window.addEventListener('resize', fitDashboard);
+fitDashboard();
 let previousSize = '';
 new ResizeObserver(entries => {
   const { width, height } = entries[0].contentRect;
