@@ -1,6 +1,6 @@
 # LeadPredictor
 
-A responsive sales funnel calculator for the Programming Fundamentals with AI exam. Built with semantic HTML, CSS, and native JavaScript modules, with no external runtime dependencies or build step.
+A responsive sales funnel calculator for the Programming Fundamentals with AI exam. Built with semantic HTML, CSS, and native JavaScript modules, with no external runtime dependencies. Local development needs no build step; deployment uses a dependency-free copy script.
 
 ## Run
 
@@ -15,7 +15,31 @@ Open http://localhost:3000. Use `npm run dev` to restart the development server 
 ```sh
 npm test
 npm run check
+npm run build
 ```
+
+## Static build and Netlify deployment
+
+Run `npm run build` to generate `dist/index.html` and a complete copy of `src/`, including JavaScript modules, styles, and all language flag SVGs. Each build replaces the generated `dist/` directory, so stale assets are removed. The script uses only Node.js built-ins and works independently of the current working directory. Development files, tests, screenshots, and `server.mjs` are not published. `dist/` is ignored by Git.
+
+When you are ready to deploy, connect the project repository to Netlify and use the repository root as the base directory. The checked-in `netlify.toml` specifies:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Build Node.js version: `22`
+
+Netlify serves only the generated static files; no application server, functions, environment secrets, or runtime dependencies are required. The configuration follows [Netlify's build configuration documentation](https://docs.netlify.com/build/configure-builds/overview/). No deployment is performed by `npm run build`.
+
+To preview the production files independently of `server.mjs`, serve **dist as the web root** using any static HTTP server. For example, if Python 3 is installed:
+
+```sh
+npm run build
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:4173. Use HTTP rather than opening `index.html` directly, because the app uses JavaScript modules and root-relative asset URLs. `npm start` and `npm run dev` remain unchanged for local development.
+
+The generated build was browser-tested through Python's static server with `dist/` as its root, independently of `server.mjs`. Checks passed for initial totals, live revenue changes, both keyboard sliders, dynamic chart periods, date formatting and validation, all three languages and SVG flags, EUR/GBP selection, and keyboard chart tooltips. No browser errors or warnings were observed. The project has not been deployed.
 
 ## Features
 
@@ -63,6 +87,9 @@ src/i18n.js                English, Bulgarian and Spanish copy; locale formatter
 src/language-picker.js     Accessible language menu and keyboard/focus handling
 src/flags/                 Local SVG language flags
 server.mjs                 Dependency-free local static server
+build.mjs                  Dependency-free static build into dist/
+netlify.toml               Netlify build and publish settings
+tests/build.test.mjs       Static build contents and clean-rebuild checks
 tests/calculator.test.mjs  Calculation and date regression tests
 tests/i18n.test.mjs        Language coverage and locale-formatting regression tests
 tests/date-format.test.mjs Campaign date display and time-zone regression tests
@@ -70,7 +97,7 @@ tests/date-format.test.mjs Campaign date display and time-zone regression tests
 
 ## Verification
 
-All **25 automated tests** pass. The original 11 calculation tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. Seven localization tests cover the Spanish selector option, complete translation keys, numbers/percentages/chart abbreviations, tooltip dates, currencies, every validation reason, and preserved English/Bulgarian formatting and calculation results. Seven campaign-format tests cover the reference dates, localized months, day padding, invalid/partial dates, leap days, boundary years, and time-zone independence. `npm run check` verifies JavaScript syntax.
+All **27 automated tests** pass. The original 11 calculation tests cover the reference example, upward rounding, decimal arithmetic, response-rate boundaries, invalid inputs, oversized results, leap years, month-end anchoring, inclusive dates, duration limits, cumulative totals, and chart axis scaling. Seven localization tests cover the Spanish selector option, complete translation keys, numbers/percentages/chart abbreviations, tooltip dates, currencies, every validation reason, and preserved English/Bulgarian formatting and calculation results. Seven campaign-format tests cover the reference dates, localized months, day padding, invalid/partial dates, leap days, boundary years, and time-zone independence. Two build tests verify complete unchanged frontend output, excluded development files, independent working-directory resolution, stale-file cleanup, and updated assets on rebuild. `npm run check` verifies JavaScript syntax, including the build script.
 
 Browser checks covered live inputs, both sliders, currency and language changes, zero-value validation, reversed dates, same-day and 24-month campaigns, and chart tooltips. The dashboard retains the reference arrangement and blue-gray styling, without promotional content or a reset button.
 
