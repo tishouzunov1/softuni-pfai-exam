@@ -18,6 +18,13 @@ test('Spanish is selectable alongside the existing English and Bulgarian languag
     .map(([, value, label]) => [value, label]);
   assert.deepEqual(options, [['en', 'English'], ['bg', 'Български'], ['es', 'Español']]);
   assert.deepEqual(locales, { en: 'en-US', bg: 'bg-BG', es: 'es-ES' });
+  // Every selectable language needs a bundled flag, independent of emoji fonts.
+  for (const [language] of options) {
+    const svg = await readFile(new URL(`../src/flags/${language}.svg`, import.meta.url), 'utf8');
+    assert.match(svg, /<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, language);
+    assert.match(svg, /viewBox="0 0 20 13"/, language);
+    assert.match(svg, /<path\b/, language);
+  }
 });
 
 test('all languages cover the same labels, accessibility text, currencies and errors', async () => {

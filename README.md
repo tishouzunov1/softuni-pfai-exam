@@ -34,6 +34,8 @@ Supported currencies are US Dollar (USD), Euro (EUR), and British Pound (GBP) in
 
 Choose **English**, **Български**, or **Español** in the language selector. The entire interface, result cards, validation messages, chart axes, tooltips, page title, and accessibility text update immediately. Switching language preserves campaign inputs, currency, and calculated targets.
 
+The language selector uses a custom accessible combobox with bundled US, Bulgarian, and Spanish SVG flags in both the selected value and every menu option. Flags do not depend on operating-system emoji fonts. Use Enter/Space or arrow keys to open, arrows or Home/End to navigate, and type a language name to find it. Enter/Space selects; Escape cancels; Tab selects and moves focus forward. Clicking outside dismisses the menu, and choosing an option returns focus to the control. The original native select remains as a fallback before JavaScript initializes.
+
 English uses `en-US`, Bulgarian uses `bg-BG`, and Spanish uses `es-ES`. Spanish formats include `25.000` people, `40,00 %` response rates, and tooltip dates such as `8 may 2026`. Chart abbreviations and currency symbols use the same selected locale.
 
 Campaign fields display `DD-MMM-YYYY`: `08-May-2026` / `04-Nov-2026` in English, `08-май-2026` / `04-ное-2026` in Bulgarian, and `08-may-2026` / `04-nov-2026` in Spanish. A decorative formatted layer covers the original native date input, which retains its ISO value, label, validation constraints, and keyboard focus. Clicking the field or pressing Enter, Space, or Alt+Down requests the native calendar. Typing or using arrow keys reveals the native segmented editor; leaving the field restores the formatted display. Browsers without `showPicker()` fall back to that native editor. Calendar popups and the active native editor use browser/operating-system formatting. Without JavaScript, the original date input remains visible.
@@ -58,6 +60,8 @@ src/styles.css             Theme, components, responsive layouts
 src/app.js                 UI events, chart rendering, formatting
 src/calculator.js          Pure calculations, dates, validation, axis scale
 src/i18n.js                English, Bulgarian and Spanish copy; locale formatters
+src/language-picker.js     Accessible language menu and keyboard/focus handling
+src/flags/                 Local SVG language flags
 server.mjs                 Dependency-free local static server
 tests/calculator.test.mjs  Calculation and date regression tests
 tests/i18n.test.mjs        Language coverage and locale-formatting regression tests
@@ -77,3 +81,5 @@ Verified at **390 × 844**, **768 × 1024**, **1234 × 758**, and **1920 × 1080
 Campaign date display was rechecked at **1234 × 758** and **390 × 844**, including all three languages, ISO value preservation, native keyboard editing, focus/blur behavior, and empty/reversed-date validation. The embedded browser did not expose the native calendar popup for visual inspection; calendar invocation retains the browser's native `showPicker()` API and picker control.
 
 Desktop screenshot: [1920px preview](screenshots/dashboard-1920.jpg).
+
+Language-menu verification at **1234 × 758** and **390 × 844** confirmed all flags load, all three languages switch correctly, and the menu stays within the viewport with 44px option rows. Browser checks covered arrows, Home/End, Enter/Space, Escape cancellation, Tab/Shift+Tab, typing to find a language, outside dismissal, and focus restoration. The language regression test also checks that every selectable language has a bundled SVG flag. All 25 automated tests and syntax checks pass, including the new menu module. Previews: [desktop](screenshots/language-flags-desktop.jpg) and [mobile](screenshots/language-flags-mobile.jpg).
