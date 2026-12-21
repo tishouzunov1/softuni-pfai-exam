@@ -16,7 +16,7 @@ input, select { min-width: 0; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #d5deed; outline-offset: 3px; }
 [hidden] { display: none !important; }
 
-/* A bounded canvas adds chart room on desktop without stretching the controls. */
+/* Responsive layouts below the desktop baseline; larger screens scale as one canvas. */
 .dashboard { display: grid; grid-template-columns: 295px minmax(0, 1fr); align-items: start; gap: 24px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 31px 19px 15px 11px; }
 .sidebar { min-width: 0; }
 .brand { display: flex; align-items: center; gap: 7px; height: 37px; margin: 1px 2px 21px; color: #657587; font-family: "Segoe UI", Arial, sans-serif; font-size: 37px; font-weight: 700; letter-spacing: .4px; white-space: nowrap; }
@@ -44,10 +44,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .language-option[aria-selected=true] { background: #ffffff0b; }
 .language-option:hover, .language-option.is-active { background: #495565; }
 .language-option.is-active { outline: 1px solid #a4afbf; outline-offset: -1px; }
-.money-input { position: relative; }
-.money-input input { padding-left: 33px; }
-.money-input > span { position: absolute; top: 12px; left: 15px; color: #738092; font-size: 14px; pointer-events: none; }
-.money-input:has(.wide-symbol) input { padding-left: 44px; }
+.money-input { display: flex; align-items: baseline; gap: 8px; height: 42px; padding: 0 13px; border: 1px solid #495465; border-radius: 8px; background: #ffffff0b; font-size: 14px; }
+.money-input input { flex: 1; width: 0; height: 40px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font: inherit; color: #f0f1f3; }
+.money-input > span { flex-shrink: 0; color: #738092; font: inherit; pointer-events: none; }
+.money-input:hover { border-color: #788597; }
+.money-input:focus-within { outline: 2px solid #d5deed; outline-offset: 3px; }
+.money-input input:focus-visible { outline: none; }
+.money-input:has(input[aria-invalid=true]) { border-color: #dc948c; }
 .field-error { margin: 5px 0 0; color: #ffc0b7; font-size: 11px; line-height: 1.35; }
 .field input[aria-invalid=true] { border-color: #dc948c; }
 
@@ -158,6 +161,7 @@ html[lang=bg] .card-top h3 { font-size: 16px; line-height: 20px; }
   .field { display: grid; grid-template-rows: 1fr auto; align-content: start; }
   .field label { font-size: 12px; }
   .field input, .field select { font-size: 13px; }
+  .money-input { font-size: 13px; }
   .language-trigger, .language-option { font-size: 13px; }
   .date-control.is-enhanced:not(.is-editing) .date-display { font-size: 13px; padding: 0 8px; }
   .results-column { grid-template-rows: 430px auto; gap: 18px; }
@@ -180,7 +184,8 @@ html[lang=bg] .card-top h3 { font-size: 16px; line-height: 20px; }
   #calculator-form { gap: 22px 12px; }
   .setup-panel { padding: 20px 16px; }
   .field input { padding-left: 8px; padding-right: 6px; }
-  .money-input input { padding-left: 30px; }
+  .money-input { padding: 0 8px; }
+  .money-input input { padding: 0; }
   .forecast-panel { grid-template-columns: minmax(0, 1fr) 125px; gap: 8px; padding: 16px 10px; }
   .card-top { flex-wrap: wrap; gap: 0; }
   .card-top h3 { font-size: 13px; line-height: 19px; }
@@ -188,4 +193,13 @@ html[lang=bg] .card-top h3 { font-size: 16px; line-height: 20px; }
   .result-card { padding: 10px; }
   .result-value { line-height: 35px; margin: 6px 0; }
   .progress-track { height: 9px; }
+}
+
+/* Freeze the 1234 × 758 proportions before applying a single fit-to-viewport
+   zoom. Text, controls, SVG bars, gaps and borders all grow by the same factor.
+   Zoom participates in layout, unlike transforms, so scrolling/focus stay native. */
+@media (min-width: 1234px) and (min-height: 758px) {
+  .dashboard { width: 1234px; max-width: none; zoom: var(--dashboard-scale, 1); }
+  .results-column { grid-template-rows: 466px auto; }
+  .chart-tooltip { zoom: var(--dashboard-scale, 1); }
 }
